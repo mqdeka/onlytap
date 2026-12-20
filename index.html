@@ -1,25 +1,246 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101310"><title>OnlyTap — цифровая визитка</title>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101310">
+<title>OnlyTap — личный кабинет</title>
 <style>
-:root{--bg:#0d100e;--panel:#171c18;--panel2:#202720;--line:#303a32;--text:#f3f5f1;--muted:#a0aaa0;--accent:#b8d66a;--accent2:#d4e99a;--danger:#ef8e83}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#293426 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;padding:28px 20px 70px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:45px}.brand{font-size:21px;font-weight:800;letter-spacing:.16em}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.login-wrap{min-height:70vh;display:grid;place-items:center}.login{width:min(100%,430px);padding:34px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#1b211c,#121713);box-shadow:0 30px 90px #0008}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.login h1{font-size:31px;line-height:1.15;margin:12px 0}.muted{color:var(--muted)}label{display:block;font-size:13px;color:#cbd2c9;margin:18px 0 7px}input,textarea{width:100%;border:1px solid var(--line);background:#0e130f;color:var(--text);border-radius:12px;padding:13px 14px;outline:none}input:focus,textarea:focus{border-color:var(--accent)}.primary{background:var(--accent);color:#17200f;border:0;border-radius:12px;padding:13px 18px;font-weight:800}.primary:hover{background:var(--accent2)}.wide{width:100%;margin-top:20px}.hint{font-size:12px;color:var(--muted);margin-top:16px}.error{color:var(--danger);font-size:13px;margin-top:12px;min-height:18px}.app{display:none}.headrow{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.headrow h1{margin:5px 0;font-size:30px}.ghost{border:1px solid var(--line);background:transparent;color:var(--text);padding:10px 14px;border-radius:11px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.panel h2{font-size:17px;margin:0 0 5px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 13px;border-radius:10px}.tab.active{background:#293326;color:var(--accent);border-color:#536447}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}.savebar{display:flex;align-items:center;gap:14px;margin-top:20px}.saved{font-size:12px;color:var(--accent);min-height:18px}.preview{position:sticky;top:20px;align-self:start}.phone{max-width:340px;margin:10px auto 0;padding:24px 20px 26px;border-radius:30px;border:7px solid #303630;background:linear-gradient(160deg,#1e281f,#0e130f);min-height:560px;box-shadow:0 22px 60px #0008}.avatar{width:78px;height:78px;border-radius:23px;background:#2c3828;display:grid;place-items:center;color:var(--accent);font-size:26px;font-weight:800;margin:8px auto 14px;border:1px solid #46533e}.pname{text-align:center;font-size:22px;font-weight:800}.pdesc{text-align:center;color:var(--muted);font-size:13px;margin:5px 0 22px}.links{display:grid;gap:10px}.link{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f3f5f1;background:#242d25;border:1px solid #39453a;border-radius:13px;padding:13px}.ico{width:32px;height:32px;border-radius:10px;background:#364431;color:var(--accent);display:grid;place-items:center;font-weight:800}.link small{display:block;color:#aab4a8;font-size:11px}.foot{text-align:center;color:#788277;font-size:10px;letter-spacing:.2em;margin-top:26px}.section-note{font-size:12px;color:var(--muted);margin:0 0 15px}.hidden{display:none!important}.client-list{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}.client-list strong{display:block}.client-list small{color:var(--muted)}@media(max-width:800px){.layout{grid-template-columns:1fr}.preview{position:static}.fieldgrid{grid-template-columns:1fr}.headrow h1{font-size:25px}.shell{padding:20px 14px 50px}.panel{padding:18px}.phone{min-height:520px}}
-</style></head><body><main class="shell"><header class="top"><div class="brand">ONLY<span>TAP</span></div><div class="tag">Digital business card</div></header>
-<section id="loginView" class="login-wrap"><div class="login"><div class="eyebrow">OnlyTap / кабинет клиента</div><h1>Ваша визитка.<br>Под вашим контролем.</h1><p class="muted">Войдите, чтобы обновить контакты, ссылки и информацию о компании.</p><form id="loginForm"><label>Логин</label><input id="username" autocomplete="username" placeholder="Введите логин" required><label>Пароль</label><input id="password" type="password" autocomplete="current-password" placeholder="Введите пароль" required><button class="primary wide">Войти в кабинет</button><div class="error" id="loginError"></div></form><div class="hint">Доступ выдаёт OnlyTap. Если у вас ещё нет логина и пароля — свяжитесь с менеджером.</div></div></section>
-<section id="appView" class="app"><div class="headrow"><div><div class="eyebrow">Личный кабинет</div><h1>Управление визиткой</h1><div class="muted" id="welcome">Добро пожаловать</div></div><button class="ghost" id="logout">Выйти ↗</button></div>
-<div class="tabs"><button class="tab active" data-tab="profile">Профиль</button><button class="tab" data-tab="links">Ссылки</button><button class="tab" data-tab="appearance">Оформление</button><button class="tab" data-tab="admin">Клиенты · демо</button></div>
-<div class="layout"><div class="panel"><div id="profileTab"><h2>Информация о компании</h2><p class="section-note">Эти данные увидят люди, которые приложат телефон к вашей NFC-карте.</p><div class="fieldgrid"><div class="full"><label>Название компании</label><input id="name" value="Nursulu Studio"></div><div class="full"><label>Короткое описание</label><textarea id="description" rows="2">Beauty studio · Алматы</textarea></div><div><label>Телефон</label><input id="phone" value="+7 700 222 5305"></div><div><label>Адрес</label><input id="address" value="Алматы, Казахстан"></div></div></div>
-<div id="linksTab" class="hidden"><h2>Ссылки и контакты</h2><p class="section-note">Оставьте пустым то, что не нужно показывать на визитке.</p><label>Instagram</label><input id="instagram" value="https://instagram.com/"><label>WhatsApp (номер с кодом страны)</label><input id="whatsapp" value="77002225305"><label>2GIS</label><input id="gis" placeholder="https://2gis.kz/..."><label>TikTok</label><input id="tiktok" placeholder="https://tiktok.com/@..."><label>Сайт</label><input id="website" placeholder="https://..."></div>
-<div id="appearanceTab" class="hidden"><h2>Оформление</h2><p class="section-note">На первом этапе доступна смена акцентного цвета. Дополнительные темы добавим позже.</p><label>Цвет акцента</label><input type="color" id="accent" value="#b8d66a" style="height:52px;padding:5px"><label>Буквы аватара</label><input id="monogram" maxlength="3" value="NS"></div>
-<div id="adminTab" class="hidden"><h2>Управление клиентами</h2><p class="section-note">Это демонстрационный экран. В рабочей версии здесь будет только ваш защищённый администраторский доступ.</p><div class="client-list"><div><strong>Nursulu Studio</strong><small>nursulu · Активна</small></div><span class="eyebrow">DEMO</span></div><div class="client-list"><div><strong>Новый клиент</strong><small>Создание профиля и выдача доступа</small></div><span class="muted">Скоро</span></div></div>
-<div class="savebar"><button class="primary" id="save">Сохранить изменения</button><span class="saved" id="saved"></span></div></div>
-<aside class="panel preview"><h2>Предпросмотр визитки</h2><p class="section-note">Так страница будет выглядеть на телефоне.</p><div class="phone"><div class="avatar" id="pMonogram">NS</div><div class="pname" id="pName">Nursulu Studio</div><div class="pdesc" id="pDesc">Beauty studio · Алматы</div><div class="links" id="pLinks"></div><div class="foot">POWERED BY ONLYTAP</div></div></aside></div></section>
-</main><script>
-const $=id=>document.getElementById(id);const defaults={name:'Nursulu Studio',description:'Beauty studio · Алматы',phone:'+7 700 222 5305',address:'Алматы, Казахстан',instagram:'https://instagram.com/',whatsapp:'77002225305',gis:'',tiktok:'',website:'',accent:'#b8d66a',monogram:'NS'};let data={...defaults};
-// DEMO ONLY: replace this client-side check with server-side authentication before production.
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();if($('username').value==='nursulu'&&$('password').value==='onlytap2026'){ $('loginView').style.display='none';$('appView').style.display='block';$('welcome').textContent='Аккаунт: '+$('username').value;load();}else $('loginError').textContent='Неверный логин или пароль. Для демо используйте nursulu / onlytap2026.'});
-$('logout').onclick=()=>{ $('appView').style.display='none';$('loginView').style.display='grid';$('password').value='';};
-function load(){for(const k in defaults)if($(k))$(k).value=data[k];render()}
-function render(){ $('pName').textContent=$('name').value||'Название компании';$('pDesc').textContent=$('description').value||'';$('pMonogram').textContent=$('monogram').value||'OT';document.documentElement.style.setProperty('--accent',$('accent').value);const entries=[['Instagram','◎',$('instagram').value],['WhatsApp','W',$('whatsapp').value?'https://wa.me/'+$('whatsapp').value.replace(/\D/g,''):'' ],['2GIS','2',$('gis').value],['TikTok','♪',$('tiktok').value],['Сайт','↗',$('website').value],['Позвонить','☎',$('phone').value?'tel:'+ $('phone').value.replace(/[^+\d]/g,''):'' ],['Адрес','⌖',$('address').value?'https://maps.google.com/?q='+encodeURIComponent($('address').value):'']];$('pLinks').innerHTML='';for(const [label,icon,url] of entries){if(!url)continue;const a=document.createElement('a');a.className='link';a.href=url;a.target='_blank';a.rel='noopener';a.innerHTML='<span class="ico"></span><span></span>';a.querySelector('.ico').textContent=icon;a.querySelector('span:last-child').innerHTML='<b>'+label+'</b><small>Открыть</small>';$('pLinks').append(a)}}
-['name','description','phone','address','instagram','whatsapp','gis','tiktok','website','accent','monogram'].forEach(id=>$(id).addEventListener('input',render));$('save').onclick=()=>{for(const k in defaults)if($(k))data[k]=$(k).value;localStorage.setItem('onlytapDemoProfile',JSON.stringify(data));$('saved').textContent='Сохранено в этом браузере';setTimeout(()=>$('saved').textContent='',2500)};
-const stored=localStorage.getItem('onlytapDemoProfile');if(stored){try{data={...defaults,...JSON.parse(stored)}}catch{}}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['profile','links','appearance','admin'].forEach(t=>$(t+'Tab').classList.toggle('hidden',t!==b.dataset.tab))});
-</script></body></html>
+:root{--bg:#0d100e;--panel:#171c18;--panel2:#202720;--line:#303a32;--text:#f3f5f1;--muted:#a0aaa0;--accent:#b8d66a;--danger:#ef8e83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#293426 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:auto;padding:28px 20px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}.brand{font-size:21px;font-weight:800;letter-spacing:.16em}.brand span{color:var(--accent)}.tag,.muted,.section-note{color:var(--muted)}.tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.login-wrap{min-height:70vh;display:grid;place-items:center}.login{width:min(100%,430px);padding:34px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#1b211c,#121713);box-shadow:0 30px 90px #0008}
+.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.login h1{font-size:31px;line-height:1.15;margin:12px 0}
+label{display:block;font-size:13px;color:#cbd2c9;margin:18px 0 7px}input,textarea,select{width:100%;border:1px solid var(--line);background:#0e130f;color:var(--text);border-radius:12px;padding:13px 14px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.primary{background:var(--accent);color:#17200f;border:0;border-radius:12px;padding:13px 18px;font-weight:800}.primary:hover{filter:brightness(1.08)}.wide{width:100%;margin-top:20px}.ghost{border:1px solid var(--line);background:transparent;color:var(--text);padding:10px 14px;border-radius:11px}
+.hint{font-size:12px;color:var(--muted);margin-top:16px}.error{color:var(--danger);font-size:13px;margin-top:12px;min-height:18px}.success{color:var(--accent);font-size:13px}
+.app{display:none}.headrow{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.headrow h1{margin:5px 0;font-size:30px}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.panel h2{font-size:17px;margin:0 0 5px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 13px;border-radius:10px}.tab.active{background:#293326;color:var(--accent);border-color:#536447}
+.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}.savebar{display:flex;align-items:center;gap:14px;margin-top:20px}.section-note{font-size:12px;margin:0 0 15px}
+.preview{position:sticky;top:20px;align-self:start}.phone{max-width:340px;margin:10px auto 0;padding:24px 20px 26px;border-radius:30px;border:7px solid #303630;background:linear-gradient(160deg,#1e281f,#0e130f);min-height:560px;box-shadow:0 22px 60px #0008}
+.avatar{width:78px;height:78px;border-radius:23px;background:#2c3828;display:grid;place-items:center;color:var(--accent);font-size:26px;font-weight:800;margin:8px auto 14px;border:1px solid #46533e}
+.pname{text-align:center;font-size:22px;font-weight:800}.pdesc{text-align:center;color:var(--muted);font-size:13px;margin:5px 0 22px}.links{display:grid;gap:10px}
+.link{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f3f5f1;background:#242d25;border:1px solid #39453a;border-radius:13px;padding:13px}
+.ico{width:32px;height:32px;border-radius:10px;background:#364431;color:var(--accent);display:grid;place-items:center;font-weight:800;flex:none}.link small{display:block;color:#aab4a8;font-size:11px}
+.foot{text-align:center;color:#788277;font-size:10px;letter-spacing:.2em;margin-top:26px}.hidden{display:none!important}
+.client-list{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.client-list strong{display:block}.client-list small{color:var(--muted)}.client-list button{margin-left:12px}.status{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.preview{position:static}.fieldgrid{grid-template-columns:1fr}.headrow h1{font-size:25px}.shell{padding:20px 14px 50px}.panel{padding:18px}.phone{min-height:520px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand">ONLY<span>TAP</span></div><div class="tag">Digital business card</div></header>
+
+<section id="loginView" class="login-wrap">
+  <div class="login">
+    <div class="eyebrow">OnlyTap / кабинет клиента</div>
+    <h1>Ваша визитка.<br>Под вашим контролем.</h1>
+    <p class="muted">Войдите, чтобы обновить контакты, ссылки и информацию о компании.</p>
+    <form id="loginForm">
+      <label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Введите email" required>
+      <label>Пароль</label><input id="password" type="password" autocomplete="current-password" placeholder="Введите пароль" required>
+      <button class="primary wide" id="loginButton">Войти в кабинет</button>
+      <div class="error" id="loginError"></div>
+    </form>
+    <div class="hint">Доступ выдаёт OnlyTap. Используйте email и пароль пользователя, созданного в Supabase Authentication.</div>
+  </div>
+</section>
+
+<section id="appView" class="app">
+  <div class="headrow">
+    <div><div class="eyebrow">Личный кабинет</div><h1>Управление визиткой</h1><div class="muted" id="welcome">Добро пожаловать</div></div>
+    <button class="ghost" id="logout">Выйти ↗</button>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-tab="profile">Профиль</button>
+    <button class="tab" data-tab="links">Ссылки</button>
+    <button class="tab" data-tab="appearance">Оформление</button>
+    <button class="tab hidden" id="adminTabButton" data-tab="admin">Клиенты</button>
+  </div>
+  <div class="layout">
+    <div class="panel">
+      <div id="profileTab">
+        <h2>Информация о компании</h2><p class="section-note">Эти данные увидят люди, которые откроют вашу NFC-визитку.</p>
+        <div class="fieldgrid">
+          <div class="full"><label>Название компании</label><input id="name"></div>
+          <div class="full"><label>Короткое описание</label><textarea id="description" rows="2"></textarea></div>
+          <div><label>Телефон</label><input id="phone"></div>
+          <div><label>Адрес</label><input id="address"></div>
+        </div>
+      </div>
+      <div id="linksTab" class="hidden">
+        <h2>Ссылки и контакты</h2><p class="section-note">Оставьте пустым то, что не нужно показывать на визитке.</p>
+        <label>Instagram</label><input id="instagram" placeholder="https://instagram.com/...">
+        <label>WhatsApp (номер с кодом страны)</label><input id="whatsapp" placeholder="77001234567">
+        <label>2GIS</label><input id="gis" placeholder="https://2gis.kz/...">
+        <label>TikTok</label><input id="tiktok" placeholder="https://tiktok.com/@...">
+        <label>Сайт</label><input id="website" placeholder="https://...">
+      </div>
+      <div id="appearanceTab" class="hidden">
+        <h2>Оформление</h2><p class="section-note">Настройте цвет и инициалы на визитке.</p>
+        <label>Цвет акцента</label><input type="color" id="accent" value="#b8d66a" style="height:52px;padding:5px">
+        <label>Буквы аватара</label><input id="monogram" maxlength="3" value="OT">
+      </div>
+      <div id="adminTab" class="hidden">
+        <h2>Клиенты</h2><p class="section-note">Список визиток, сохранённых в базе OnlyTap.</p>
+        <div id="clientList"></div>
+      </div>
+      <div class="savebar" id="saveBar"><button class="primary" id="save">Сохранить изменения</button><span class="success" id="saved"></span></div>
+      <div class="error" id="appError"></div>
+    </div>
+    <aside class="panel preview">
+      <h2>Предпросмотр визитки</h2><p class="section-note">Так страница будет выглядеть на телефоне.</p>
+      <div class="phone">
+        <div class="avatar" id="pMonogram">OT</div><div class="pname" id="pName">Название компании</div>
+        <div class="pdesc" id="pDesc"></div><div class="links" id="pLinks"></div><div class="foot">POWERED BY ONLYTAP</div>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://lumerlshewqjrypkkpgz.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_oJ85-GJgRs41vEhyPXgxrw_uFJK3tMy';
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+const fields = ['name','description','phone','address','instagram','whatsapp','gis','tiktok','website','accent','monogram'];
+let currentUser = null, currentRole = 'client', currentCard = null, cards = [];
+
+function setError(message=''){ $('appError').textContent = message; }
+function safeUrl(value){ try { const u = new URL(value); return ['http:','https:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } }
+function readForm(){
+  return {
+    business_name:$('name').value.trim(),
+    description:$('description').value.trim(),
+    address:$('address').value.trim(),
+    theme:$('accent').value,
+    links:{
+      instagram:$('instagram').value.trim(),
+      whatsapp:$('whatsapp').value.replace(/\D/g,''),
+      gis:$('gis').value.trim(),
+      tiktok:$('tiktok').value.trim(),
+      website:$('website').value.trim(),
+      phone:$('phone').value.trim(),
+      monogram:$('monogram').value.trim()
+    }
+  };
+}
+function fillForm(card){
+  const links = card.links && typeof card.links === 'object' ? card.links : {};
+  $('name').value = card.business_name || '';
+  $('description').value = card.description || '';
+  $('address').value = card.address || '';
+  $('accent').value = /^#[0-9a-f]{6}$/i.test(card.theme || '') ? card.theme : '#b8d66a';
+  $('instagram').value = links.instagram || '';
+  $('whatsapp').value = links.whatsapp || '';
+  $('gis').value = links.gis || '';
+  $('tiktok').value = links.tiktok || '';
+  $('website').value = links.website || '';
+  $('phone').value = links.phone || '';
+  $('monogram').value = links.monogram || 'OT';
+  render();
+}
+function render(){
+  $('pName').textContent = $('name').value || 'Название компании';
+  $('pDesc').textContent = $('description').value || '';
+  $('pMonogram').textContent = $('monogram').value || 'OT';
+  document.documentElement.style.setProperty('--accent',$('accent').value || '#b8d66a');
+  const entries = [
+    ['Instagram','◎',safeUrl($('instagram').value)],
+    ['WhatsApp','W',$('whatsapp').value.trim() ? 'https://wa.me/'+$('whatsapp').value.replace(/\D/g,'') : ''],
+    ['2GIS','2',safeUrl($('gis').value)],
+    ['TikTok','♪',safeUrl($('tiktok').value)],
+    ['Сайт','↗',safeUrl($('website').value)],
+    ['Позвонить','☎',$('phone').value.trim() ? 'tel:'+$('phone').value.replace(/[^+\d]/g,'') : ''],
+    ['Адрес','⌖',$('address').value.trim() ? 'https://maps.google.com/?q='+encodeURIComponent($('address').value) : '']
+  ];
+  $('pLinks').replaceChildren();
+  for(const [label,icon,url] of entries){
+    if(!url) continue;
+    const a=document.createElement('a'); a.className='link'; a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
+    const ico=document.createElement('span'); ico.className='ico'; ico.textContent=icon;
+    const body=document.createElement('span'); const b=document.createElement('b'); b.textContent=label;
+    const small=document.createElement('small'); small.textContent='Открыть'; body.append(b,small); a.append(ico,body); $('pLinks').append(a);
+  }
+}
+async function loadCards(){
+  const {data,error}=await supabase.from('business_cards').select('*').order('created_at',{ascending:false});
+  if(error) throw error;
+  cards=data||[];
+}
+function showCard(card){
+  currentCard=card; fillForm(card);
+  $('saveBar').classList.remove('hidden');
+}
+function renderAdminList(){
+  const root=$('clientList'); root.replaceChildren();
+  if(!cards.length){root.textContent='В базе пока нет визиток.';return;}
+  for(const card of cards){
+    const row=document.createElement('div');row.className='client-list';
+    const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=card.business_name||'Без названия';
+    const small=document.createElement('small');small.textContent='slug: '+(card.slug||'—')+' · '+(card.is_published?'Опубликована':'Черновик');
+    info.append(strong,small);const btn=document.createElement('button');btn.className='ghost';btn.textContent='Открыть';
+    btn.addEventListener('click',()=>{showCard(card);document.querySelector('[data-tab="profile"]').click();});
+    row.append(info,btn);root.append(row);
+  }
+}
+async function enterApp(user){
+  currentUser=user;
+  const {data:profile,error:profileError}=await supabase.from('profiles').select('role').eq('id',user.id).maybeSingle();
+  if(profileError) throw profileError;
+  currentRole=profile?.role||'client';
+  $('loginView').style.display='none';$('appView').style.display='block';
+  $('welcome').textContent=(currentRole==='admin'?'Администратор':'Аккаунт')+': '+(user.email||'');
+  $('adminTabButton').classList.toggle('hidden',currentRole!=='admin');
+  if(currentRole==='admin'){
+    await loadCards(); renderAdminList();
+    if(cards.length) showCard(cards[0]); else {currentCard=null;fillForm({});}
+  } else {
+    const {data:card,error}=await supabase.from('business_cards').select('*').eq('owner_id',user.id).maybeSingle();
+    if(error) throw error;
+    if(!card) throw new Error('Для этого аккаунта ещё не создана визитка. Обратитесь к OnlyTap.');
+    cards=[card];showCard(card);
+  }
+}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('loginError').textContent='';$('loginButton').disabled=true;
+  const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+  try{
+    if(error) throw error;
+    await enterApp(data.user);
+  }catch(err){
+    $('loginError').textContent=err.message||'Не удалось войти.';
+    if(data?.user) await supabase.auth.signOut();
+  }finally{$('loginButton').disabled=false;}
+});
+$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();currentUser=null;currentCard=null;$('appView').style.display='none';$('loginView').style.display='grid';$('password').value='';});
+$('save').addEventListener('click',async()=>{
+  setError('');$('saved').textContent='';
+  if(!currentCard){setError('Нет выбранной визитки для сохранения.');return;}
+  const form=readForm();
+  const payload={business_name:form.business_name,description:form.description,address:form.address,theme:form.theme,links:form.links,updated_at:new Date().toISOString()};
+  const {data,error}=await supabase.from('business_cards').update(payload).eq('id',currentCard.id).select().single();
+  if(error){setError(error.message);return;}
+  currentCard=data;
+  const idx=cards.findIndex(c=>c.id===data.id);if(idx>=0)cards[idx]=data;
+  if(currentRole==='admin')renderAdminList();
+  $('saved').textContent='Сохранено в базе данных';
+});
+fields.forEach(id=>$(id).addEventListener('input',render));
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));
+  ['profile','links','appearance','admin'].forEach(tab=>$(tab+'Tab').classList.toggle('hidden',tab!==btn.dataset.tab));
+  $('saveBar').classList.toggle('hidden',btn.dataset.tab==='admin');
+}));
+(async()=>{
+  const {data:{session}}=await supabase.auth.getSession();
+  if(session?.user){try{await enterApp(session.user)}catch(e){$('loginError').textContent=e.message;await supabase.auth.signOut();}}
+})();
+</script>
+</body>
+</html>
