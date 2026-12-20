@@ -104,6 +104,7 @@ label{display:block;font-size:13px;color:#cbd2c9;margin:18px 0 7px}input,textare
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+(() => {
 const SUPABASE_URL = 'https://lumerlshewqjrypkkpgz.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_oJ85-GJgRs41vEhyPXgxrw_uFJK3tMy';
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -240,6 +241,7 @@ document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>
 (async()=>{
   const {data:{session}}=await supabase.auth.getSession();
   if(session?.user){try{await enterApp(session.user)}catch(e){$('loginError').textContent=e.message;await supabase.auth.signOut();}}
+})();
 })();
 </script>
 </body>
